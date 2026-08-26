@@ -9,7 +9,7 @@ services:
       - pg_data:/var/lib/postgresql/data
 
   backend:
-    build: .
+    build: ./backend
     depends_on:
       - db
     environment:
@@ -21,7 +21,7 @@ services:
       - "8080:8080"
 
   frontend:
-    build: /home/axd75_wsl/PMT
+    build: ./frontend
     depends_on:
       - backend
     ports:
