@@ -1,0 +1,31 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: pmt_db
+      POSTGRES_USER: pmt_user
+      POSTGRES_PASSWORD: pmt_pass
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+
+  backend:
+    build: .
+    depends_on:
+      - db
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/pmt_db
+      SPRING_DATASOURCE_USERNAME: pmt_user
+      SPRING_DATASOURCE_PASSWORD: pmt_pass
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build: /home/axd75_wsl/PMT
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  pg_data:
