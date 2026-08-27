@@ -1,4 +1,4 @@
-on: [push, fork]
+on: [push, fork, pull_request]
 jobs:
   testbackend:
     runs-on: ubuntu-latest
