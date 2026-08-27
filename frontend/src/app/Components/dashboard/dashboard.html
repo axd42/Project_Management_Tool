@@ -1,0 +1,56 @@
+<div class="container mt-4">
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3">Dashboard</h1>
+    <button class="btn btn-sm"
+      [class.btn-primary]="showMyOnly()"
+      [class.btn-outline-primary]="!showMyOnly()"
+      (click)="toggleFilter()">
+      {{ showMyOnly() ? '👥 Toutes les tâches' : '👤 Mes tâches' }}
+    </button>
+  </div>
+
+  <!-- Kanban -->
+  <div class="row">
+    <div *ngFor="let col of statuses" class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-header text-white {{ col.header }}">
+          <div class="d-flex justify-content-between align-items-center">
+            <h2 class="h6 mb-0">{{ col.label }}</h2>
+            <span class="badge bg-light text-dark">{{ tasksByStatus(col.key).length }}</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div *ngIf="tasksByStatus(col.key).length === 0" class="text-muted fst-italic">
+            Aucune tâche
+          </div>
+          <div *ngFor="let t of tasksByStatus(col.key)"
+            class="card mb-2 shadow-sm"
+            style="cursor:pointer"
+            (click)="openTask(t)">
+            <div class="card-body p-2">
+              <p class="mb-1 fw-bold">{{ t.name }}</p>
+              <small class="text-muted d-block">{{ t.description }}</small>
+              <div class="d-flex justify-content-between align-items-center mt-1">
+                <span class="badge"
+                  [class.bg-danger]="t.priority === 'HIGH'"
+                  [class.bg-warning]="t.priority === 'MEDIUM'"
+                  [class.bg-success]="t.priority === 'LOW'">
+                  {{ t.priority }}
+                </span>
+                <small *ngIf="t.assignedUsers?.length" class="text-muted">
+                  👥 {{ t.assignedUsers!.map(u => u.username).join(', ') }}
+                </small>
+              </div>
+              <small *ngIf="t.deadline" class="text-muted d-block mt-1">
+                📅 {{ t.deadline }}
+              </small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

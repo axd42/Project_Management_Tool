@@ -1,0 +1,43 @@
+
+.project-list-container {
+  max-height: 75vh;
+  overflow-y: auto;
+  padding-right: 5px;
+
+  // Personnalisation de la scrollbar
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background-color: #dee2e6;
+    border-radius: 4px;
+  }
+}
+
+.btn-logout {
+  border-color: black;
+  
+  &:hover {
+    background-color: red;
+    border-color: red;
+    color: white;
+  }
+}
+  
+.project-card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  border-left: 4px solid #0d6efd; // Accentuation bleue sur le côté
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.08) !important;
+    border-left-color: #198754; // Devient vert au survol
+  }
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, #DE4CA4, #6bc5ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

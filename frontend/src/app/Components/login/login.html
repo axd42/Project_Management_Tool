@@ -1,0 +1,62 @@
+<div class="login-bg d-flex justify-content-center align-items-center min-vh-100">
+  <div class="m-3 login-card shadow-lg">
+
+    <!-- Image header -->
+    <div class="login-card-image">
+      <div class="login-logo">
+        <img src="logoPMT.png" alt="logo" height="300px">
+        <!-- <span class="login-logo-text">Project Management Tool</span> -->
+      </div>
+    </div>
+
+    <!-- Corps -->
+    <div class="login-card-body">
+      <h2 class="login-title">Connexion</h2>
+      <p class="login-subtitle">Bienvenue ! Connectez-vous pour continuer.</p>
+
+      <div class="alert alert-danger rounded-3" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+        <div class="mb-3">
+          <label for="email" class="login-label">Adresse e-mail</label>
+          <input type="email" id="email" class="login-input"
+            formControlName="email"
+            [class.is-invalid]="isInvalid('email')"
+            placeholder="johndoe@example.com">
+          <div class="invalid-feedback" *ngIf="isInvalid('email')">
+            Email valide requis.
+          </div>
+        </div>
+
+        <div class="mb-4">
+          <label for="password" class="login-label">Mot de passe</label>
+          <input type="password" id="password" class="login-input"
+            formControlName="password"
+            [class.is-invalid]="isInvalid('password')"
+            placeholder="Votre mot de passe">
+          <div class="invalid-feedback" *ngIf="isInvalid('password')">
+            Minimum 6 caractères.
+          </div>
+        </div>
+
+        <button type="submit" class="login-btn" [disabled]="loading">
+          {{ loading ? 'Connexion...' : 'Se connecter' }}
+        </button>
+
+      </form>
+
+      <div class="login-divider">
+        <span>ou</span>
+      </div>
+
+      <p class="text-center mb-0 login-register">
+        Pas encore de compte ?
+        <a routerLink="/register" class="login-link">S'inscrire</a>
+      </p>
+
+    </div>
+  </div>
+</div>

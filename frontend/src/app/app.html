@@ -1,0 +1,86 @@
+<nav *ngIf="isLoginPage" class="navbar navbar-dark mb-4" style="background-color: #EEF2F3;">
+  <div class="container d-flex justify-content-between align-items-center">
+    <div>
+      <button class="btn btn-sm" (click)="goToHome()">
+        <img class="pb-2" src="logo-pmt.png" alt="LOGO PMT" height="40">
+        <span class="navbar-brand text-primary m-3 h1 gradient-text">Project Management Tool</span>
+      </button>
+    </div>
+    <div>
+      <button class="btn btn-outline-secondary btn-sm m-3" (click)="goToDashboard()">Tableau de bord</button>
+    </div>
+    <div> Hello,{{ currentUsername() }} ! 
+    <button *ngIf="showLogout" class="btn btn-logout btn-sm" (click)="logout()">
+      Log Out
+    </button>
+  </div>
+
+  </div>
+</nav>
+<router-outlet></router-outlet>
+<!-- <main class="container">
+  <div class="row">
+
+    <section class="col-md-5 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h2 class="h5 mb-0">Créer un nouveau projet</h2>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="onSubmit()" #projectForm="ngForm">
+
+            <div class="mb-3">
+              <label for="projectName" class="form-label">Nom du projet</label>
+              <input type="text" id="projectName" class="form-control" [(ngModel)]="newProject.name" name="name"
+                required placeholder="Ex: Refonte du site web">
+            </div>
+
+            <div class="mb-3">
+              <label for="projectDesc" class="form-label">Description</label>
+              <textarea id="projectDesc" class="form-control" [(ngModel)]="newProject.description" name="description"
+                rows="3" placeholder="Objectifs, portée du projet..."></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="projectDate" class="form-label">Date de début</label>
+              <input type="date" id="projectDate" class="form-control" [(ngModel)]="newProject.startingDate"
+                name="startingDate" required>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100" [disabled]="!projectForm.form.valid">
+              💾 Sauvegarder le projet
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="col-md-7">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h4 mb-0">Liste des projets en cours</h2>
+        <span class="badge bg-secondary fs-6">{{ projects.length }} projet(s)</span>
+      </div>
+
+      <div *ngIf="projects.length === 0" class="alert alert-info shadow-sm" role="alert">
+        <i class="bi bi-info-circle-fill me-2"></i> Aucun projet trouvé. Connectez votre backend Java ou créez-en un !
+      </div>
+
+      <div class="project-list-container">
+        <div *ngFor="let p of projects" class="card project-card mb-3 shadow-sm">
+          <div class="card-body">
+            <h3 class="card-title h5 text-primary">{{ p.name }}</h3>
+            <p class="card-text text-muted">{{ p.description }}</p>
+          </div>
+          <div class="card-footer bg-transparent border-top-0 d-flex justify-content-between align-items-center">
+            <small class="text-secondary">
+              📅 Début : <strong>{{ p.startingDate }}</strong>
+            </small>
+            <span class="badge bg-light text-dark border">Rôle: Admin</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</main> -->
