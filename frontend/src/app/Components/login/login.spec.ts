@@ -13,7 +13,10 @@ describe('Login', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        provideRouter([])
+        provideRouter([
+          { path: 'projects', component: Login },
+          { path: 'login',    component: Login }
+        ])
       ]
     }).compileComponents();
     httpMock = TestBed.inject(HttpTestingController);
