@@ -60,7 +60,6 @@ describe('Login', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('button[type="submit"]').disabled).toBeTruthy();
   });
-
   it('should show invalid email feedback', () => {
     const fixture = TestBed.createComponent(Login);
     const control = fixture.componentInstance.form.get('email');
