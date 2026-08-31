@@ -1,0 +1,155 @@
+<div class="container mt-4" *ngIf="project()">
+  <button class="btn btn-outline-secondary btn-sm m-3" (click)="goBack()">← Retour</button>
+
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h3 text-primary">Projet {{ project()?.name }}</h1><p *ngIf="currentUserRole() != 'ADMIN' 
+      && currentUserRole() != 'MEMBER'">(Vous n'êtes pas membre de ce projet)</p>
+      <p class="text-muted mb-0">{{ project()?.description }}</p>
+    </div>
+    <div>
+      <small class="text-secondary me-3"> Créé le : <strong>{{ project()?.startingDate }}</strong></small>
+    </div>
+  </div>
+
+  <!-- Membres -->
+  <div *ngFor="let m of members()" class="d-flex justify-content-between align-items-center mb-2">
+    <div>
+      <strong>{{ m.username }}</strong>
+      <small class="text-muted ms-2">{{ m.email }}</small>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <select *ngIf="currentUserRole() === 'ADMIN'" class="btn w-auto" [ngModel]="m.role"
+        (ngModelChange)="updateMemberRole(m, $event)">
+        <option value="ADMIN">ADMIN</option>
+        <option value="MEMBER">MEMBER</option>
+        <option value="OBSERVER">OBSERVER</option>
+      </select>
+
+      <!-- Autres rôles : badge simple -->
+      <span *ngIf="currentUserRole() !== 'ADMIN'" class="badge" [class.bg-danger]="m.role === 'ADMIN'"
+        [class.bg-primary]="m.role === 'MEMBER'">
+        {{ m.role }}
+      </span>
+
+      <!-- Bouton supprimer visible uniquement pour ADMIN -->
+      <button *ngIf="currentUserRole() === 'ADMIN'" class="btn btn-outline-danger btn-sm" (click)="removeMember(m)">
+        🗑️
+      </button>
+    </div>
+  </div>
+  <!-- Kanban --><!-- Bouton toggle -->
+  <div class="d-flex justify-content-end gap-2 mb-3">
+    <button class="btn btn-outline-primary btn-sm" *ngIf="currentUserRole() === 'ADMIN'" (click)="toggleInviteForm()">
+      {{ showInviteForm() ? '✖ Annuler' : '📧 Inviter un membre' }}
+    </button>
+    <button class="btn btn-primary btn-sm" *ngIf="currentUserRole() === 'ADMIN' || currentUserRole() === 'MEMBER'"
+      (click)="toggleTaskForm()">
+      {{ showTaskForm() ? '✖ Annuler' : '➕ Nouvelle tâche' }}
+    </button>
+  </div>
+
+  <!-- Formulaire invitation -->
+  <div class="card shadow-sm mb-4" *ngIf="showInviteForm()">
+    <div class="card-header bg-primary text-white">
+      <h2 class="h6 mb-0">📧 Inviter un membre</h2>
+    </div>
+    <div class="card-body">
+      <div class="mb-3">
+        <label class="form-label">Adresse e-mail</label>
+        <input type="email" class="form-control" [(ngModel)]="inviteEmail" placeholder="membre@example.com">
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Rôle</label>
+        <select class="form-select" [(ngModel)]="inviteRole">
+          <option value="ADMIN">ADMIN</option>
+          <option value="MEMBER">MEMBER</option>
+          <option value="OBSERVER">OBSERVER</option>
+        </select>
+      </div>
+      <button class="btn btn-success w-100" (click)="submitInvite()">
+        📨 Envoyer l'invitation
+      </button>
+    </div>
+  </div>
+
+  <!-- Formulaire de création -->
+  <div class="card shadow-sm mb-4" *ngIf="showTaskForm()">
+    <div class="card-header bg-primary text-white">
+      <h2 class="h6 mb-0">Créer une tâche</h2>
+    </div>
+    <div class="card-body">
+      <div class="mb-3">
+        <label class="form-label">Nom *</label>
+        <input type="text" class="form-control" [ngModel]="newTask().name"
+          (ngModelChange)="newTask.update(t => ({...t, name: $event}))" name="taskName" placeholder="Nom de la tâche">
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Description</label>
+        <textarea class="form-control" rows="2" [ngModel]="newTask().description"
+          (ngModelChange)="newTask.update(t => ({...t, description: $event}))" name="taskDesc"
+          placeholder="Description..."></textarea>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Date d'échéance</label>
+          <input type="date" class="form-control" [ngModel]="newTask().deadline"
+            (ngModelChange)="newTask.update(t => ({...t, deadline: $event}))" name="taskDeadline">
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Priorité</label>
+          <select class="form-select" [ngModel]="newTask().priority"
+            (ngModelChange)="newTask.update(t => ({...t, priority: $event}))" name="taskPriority">
+            <option value="LOW">Basse</option>
+            <option value="MEDIUM">Moyenne</option>
+            <option value="HIGH">Haute</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Assigner à</label>
+        <div *ngFor="let m of members()" class="form-check">
+          <input class="form-check-input" type="checkbox" [id]="'new-member-' + m.userId"
+            [checked]="isNewTaskAssigned(m.userId)" (change)="toggleNewTaskAssignment(m.userId, $event)">
+          <label class="form-check-label small" [for]="'new-member-' + m.userId">
+            {{ m.username }}
+            <span class="badge bg-secondary ms-1">{{ m.role }}</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn btn-success w-100" [disabled]="!newTask().name" (click)="submitTask()">
+        💾 Créer la tâche
+      </button>
+    </div>
+  </div>
+  <div class="row">
+    <div *ngFor="let col of [
+                        {label: 'À faire',  status: 'TODO',        header: 'bg-secondary'},
+                        {label: 'En cours', status: 'IN_PROGRESS', header: 'bg-warning text-dark'},
+                        {label: 'Terminé',  status: 'DONE',         header: 'bg-success'}
+                      ]" class="col-md-4">
+      <div class="card shadow-sm">
+        <div class="card-header text-white {{ col.header }}">
+          <h2 class="h6 mb-0">{{ col.label }}</h2>
+        </div>
+        <div class="card-body p-2">
+          <ng-container *ngFor="let t of tasks()">
+            <app-task-item *ngIf="t.status === col.status" [task]="t" [members]="members()"
+              [userRole]="currentUserRole()" [projectId]="project()!.id!" (taskUpdated)="onTaskUpdated($event)">
+            </app-task-item>
+          </ng-container>
+          <p *ngIf="(tasks()).filter(t => t.status === col.status).length === 0" class="text-muted fst-italic">
+            Aucune tâche
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,66 @@
+<main class="container">
+  <div class="row">
+
+    <section class="col-md-5 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+          <h2 class="h5 mb-0">Créer un nouveau projet</h2>
+        </div>
+        <div class="card-body">
+          <form (ngSubmit)="onSubmit()" #projectForm="ngForm">
+
+            <div class="mb-3">
+              <label for="projectName" class="form-label">Nom du projet</label>
+              <input type="text" id="projectName" class="form-control" [(ngModel)]="newProject.name" name="name"
+                required placeholder="Ex: Refonte du site web">
+            </div>
+
+            <div class="mb-3">
+              <label for="projectDesc" class="form-label">Description</label>
+              <textarea id="projectDesc" class="form-control" [(ngModel)]="newProject.description" name="description"
+                rows="3" placeholder="Objectifs, portée du projet..."></textarea>
+            </div>
+
+            <div class="mb-3">
+              <label for="projectDate" class="form-label">Date de début</label>
+              <input type="date" id="projectDate" class="form-control" [(ngModel)]="newProject.startingDate"
+                name="startingDate" required>
+            </div>
+
+            <button type="submit" class="btn btn-success w-100" [disabled]="!projectForm.form.valid">
+              💾 Sauvegarder le projet
+            </button>
+
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="col-md-7">
+      <ng-container *ngIf="projects$ | async as projects">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h4 mb-0">Liste des projets en cours</h2>
+          <span class="badge bg-secondary fs-6">{{ projects.length }} projet(s)</span>
+        </div>
+    
+        <div *ngIf="projects.length === 0" class="alert alert-info shadow-sm" role="alert">
+          <i class="bi bi-info-circle-fill me-2"></i> Aucun projet trouvé. Créez-en un !
+        </div>
+    
+        <div class="project-list-container">
+          <div *ngFor="let p of projects.slice().reverse()" class="card mb-3 shadow-sm">
+            <div class="card-body">
+              <h3 class="card-title h5 text-primary">{{ p.name }}</h3>
+              <p class="card-text text-muted">{{ p.description }}</p>
+            </div>
+            <div class="card-footer bg-transparent d-flex justify-content-between align-items-center">
+              <small class="text-secondary">📅 {{ p.startingDate }}</small>
+              <button class="btn btn-primary btn-sm" (click)="openProject(p.id!)">Ouvrir →</button>
+            </div>
+          </div>
+        </div>
+        </ng-container>
+    </section>
+
+  </div>
+</main>

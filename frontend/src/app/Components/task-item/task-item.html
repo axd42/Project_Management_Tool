@@ -1,0 +1,109 @@
+<div class="container">
+<div class="card shadow-sm">
+  <div class="card-body mb-1">
+    <button *ngIf="isDetailPage()" class="btn btn-outline-secondary btn-sm m-3" (click)="goBackToProject()">← Projet</button>
+    <!-- Header carte -->
+    <div class="d-flex justify-content-between align-items-start">
+      <p class="mb-1 fw-bold" style="cursor:pointer" (click)="!isDetailPage() && openDetail()">
+        {{ task?.name }}
+      </p>
+      <button class="btn btn-outline-secondary btn-sm" *ngIf="userRole === 'ADMIN' || userRole === 'MEMBER'"
+        (click)="toggleEdit()">
+        {{ showEditForm() ? '✖' : '✏️' }}
+      </button>
+    </div>
+
+    <small class="text-muted d-block mb-2">{{ task?.description }}</small>
+    <div class="mb-3">
+      <small *ngIf="task.deadline" class="text-muted mb-2">
+        📅 {{ task.deadline }}
+      </small>
+    </div>
+    <!-- Priorité + assignés -->
+    <div class="d-flex justify-content-between align-items-center">
+      <span class="badge" [class.bg-danger]="task.priority === 'HIGH'" [class.bg-warning]="task.priority === 'MEDIUM'"
+        [class.bg-success]="task.priority === 'LOW'">
+        {{ task.priority }}
+      </span>
+      <small *ngIf="task.assignedUsers?.length" class="text-muted m-1">
+        👥 Assigné à:<br>{{ task.assignedUsers!.map(u => u.username).join(', ') }}
+      </small>
+    </div>
+
+    <!-- Deadline + bouton statut -->
+    <div class="d-flex justify-content-between align-items-center mt-2">
+      <button *ngIf="userRole === 'ADMIN' || userRole === 'MEMBER'" class="btn btn-outline-secondary btn-sm" (click)="nextStatus()">
+        {{ task.status === 'TODO' ? '▶ Démarrer' : task.status === 'IN_PROGRESS' ? '✅ Terminer' : '🔄 Rouvrir' }}
+      </button>
+      <div class="badge text-bg-warning">
+        Statut actuel:<br>{{ task.status }}
+      </div>
+      <!-- Visible uniquement en page solo -->
+    </div>
+    <!-- Formulaire d'édition -->
+    <div *ngIf="showEditForm()" class="mt-3 border-top pt-3">
+
+      <div class="mb-2">
+        <label class="form-label small">Nom</label>
+        <input type="text" class="form-control form-control-sm" [ngModel]="editTask().name"
+          (ngModelChange)="editTask.update(t => ({...t, name: $event}))">
+      </div>
+
+      <div class="mb-2">
+        <label class="form-label small">Description</label>
+        <textarea class="form-control form-control-sm" rows="2" [ngModel]="editTask().description"
+          (ngModelChange)="editTask.update(t => ({...t, description: $event}))"></textarea>
+      </div>
+
+      <div class="mb-2">
+        <label class="form-label small">Date d'échéance</label>
+        <input type="date" class="form-control form-control-sm" [ngModel]="editTask().deadline"
+          (ngModelChange)="editTask.update(t => ({...t, deadline: $event}))">
+      </div>
+
+      <div class="mb-2">
+        <label class="form-label small">Priorité</label>
+        <select class="form-select form-select-sm" [ngModel]="editTask().priority"
+          (ngModelChange)="editTask.update(t => ({...t, priority: $event}))">
+          <option value="LOW">Basse</option>
+          <option value="MEDIUM">Moyenne</option>
+          <option value="HIGH">Haute</option>
+        </select>
+      </div>
+
+      <!-- Assignation multi-membres -->
+      <div class="mb-3">
+        <label class="form-label small">Assigné à</label>
+        <div *ngFor="let m of members" class="form-check">
+          <input class="form-check-input" type="checkbox" [id]="'member-' + m.userId" [checked]="isAssigned(m.userId)"
+            (change)="toggleAssignment(m.userId, $event)">
+          <label class="form-check-label small" [for]="'member-' + m.userId">
+            {{ m.username }}
+            <span class="badge bg-secondary ms-1">{{ m.role }}</span>
+          </label>
+        </div>
+      </div>
+
+      <button class="btn btn-success btn-sm w-100" (click)="submitEdit()">
+        💾 Sauvegarder
+      </button>
+
+    </div>
+    <div *ngIf="taskHistory().length > 0" class="mt-3 border-top pt-3">
+      <h6>Historique des changements</h6>
+      <div *ngFor="let h of taskHistory()" class="border-bottom pb-2 mb-2">
+        <div class="d-flex justify-content-between">
+          <small class="fw-bold">{{ h.changedByUsername }}</small>
+          <small class="text-muted">{{ h.changedAt | date:'dd/MM/yyyy HH:mm' }}</small>
+        </div>
+        <small class="text-muted">
+          <strong>{{ h.fieldName }}</strong> :
+          <span class="text-danger">{{ h.oldValue }}</span>
+          → <span class="text-success">{{ h.newValue }}</span>
+        </small>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
