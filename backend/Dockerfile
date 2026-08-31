@@ -1,5 +1,4 @@
-# Étape 1 : build avec Maven
-# Étape 1 : build avec Maven + Java 25
+# Etape 1 : build avec maven et java 25 (le back tourne avec java 25, pas d'image récente avec)
 FROM maven:3.9.16-eclipse-temurin-17 AS maven_upstream
 FROM bellsoft/liberica-openjdk-alpine:25 AS builder
 
@@ -16,7 +15,7 @@ RUN mvn dependency:go-offline -B
 COPY src ./src
 RUN mvn clean package -DskipTests
 
-# Étape 2 : image finale légère
+# Etape n°2 : image finale légère
 FROM bellsoft/liberica-openjdk-alpine:25
 WORKDIR /app
 COPY --from=builder /app/target/*.jar app.jar
