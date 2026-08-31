@@ -7,6 +7,5 @@ import java.util.List;
 
 @Repository
 public interface TaskHistoryRepository extends JpaRepository<TaskHistory, Long> {
-    // Historique complet d'une tâche, du plus récent au plus ancien
     List<TaskHistory> findByTaskIdOrderByChangedAtDesc(Long taskId);
 }

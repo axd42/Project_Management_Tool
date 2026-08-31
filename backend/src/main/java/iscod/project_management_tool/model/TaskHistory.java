@@ -11,17 +11,17 @@ public class TaskHistory {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Quelle tâche a été modifiée
+    // quelle tâche a été modifiée
     @ManyToOne
     @JoinColumn(name = "task_id", nullable = false)
     private Task task;
 
-    // Qui a fait la modification
+    // qui a fait la modification
     @ManyToOne
     @JoinColumn(name = "changed_by_id", nullable = false)
     private AppUser changedBy;
 
-    // Quel champ a changé (ex: "status", "priority", "assignedTo")
+    // quel champ a changé
     @Column(name = "field_name", nullable = false, length = 50)
     private String fieldName;
 
@@ -41,7 +41,7 @@ public class TaskHistory {
 
     public TaskHistory() {}
 
-    // Constructeur pratique pour créer une entrée d'historique en une ligne
+    //pour créer une entrée d'historique en une ligne
     public TaskHistory(Task task, AppUser changedBy, String fieldName, String oldValue, String newValue) {
         this.task      = task;
         this.changedBy = changedBy;

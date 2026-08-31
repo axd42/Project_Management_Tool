@@ -22,7 +22,7 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    // Inscription : verifie que l'email n'existe pas, hash le mot de passe, sauvegarde
+    // verifie que l'email n'existe pas, hash le mot de passe, sauvegarde
     public UserResponse register(CreateUserRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
             throw new IllegalArgumentException("Email deja utilise : " + request.getEmail());
@@ -37,7 +37,7 @@ public class UserService {
         return toResponse(saved);
     }
 
-    // Connexion : verifie email + mot de passe
+    //  verifie email + mot de passe
     public UserResponse login(LoginRequest request) {
         AppUser user = userRepository.findByEmail(request.getEmail())
                 .orElseThrow(() -> new ResourceNotFoundException("Aucun compte avec cet email"));
@@ -56,7 +56,7 @@ public class UserService {
         return toResponse(user);
     }
 
-    // Hash SHA-256 simple (pas de Spring Security requis dans ce projet)
+    // hash SHA-256 simple...
     private String hashPassword(String password) {
         try {
             MessageDigest digest = MessageDigest.getInstance("SHA-256");
@@ -67,7 +67,7 @@ public class UserService {
         }
     }
 
-    // Convertir entite en DTO (sans passwordHash)
+    // convertion en DTO (sans passwordHash)
     private UserResponse toResponse(AppUser user) {
         return new UserResponse(
                 user.getId(),

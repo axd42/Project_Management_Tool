@@ -3,7 +3,7 @@ package iscod.project_management_tool.model;
 import java.io.Serializable;
 import java.util.Objects;
 
-// Clé composite (project_id + user_id) — obligatoire avec @IdClass
+// Clé composite (project_id + user_id)
 public class ProjectMemberId implements Serializable {
 
     private Long project;

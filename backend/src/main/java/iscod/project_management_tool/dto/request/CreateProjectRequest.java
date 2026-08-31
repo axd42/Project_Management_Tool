@@ -4,7 +4,7 @@ public class CreateProjectRequest {
     private String name;
     private String description;
     private String startingDate;
-    private Long createdByUserId; // id du createur -> sera ADMIN automatiquement
+    private Long createdByUserId;
 
     public String getName()                  { return name; }
     public void setName(String n)            { this.name = n; }

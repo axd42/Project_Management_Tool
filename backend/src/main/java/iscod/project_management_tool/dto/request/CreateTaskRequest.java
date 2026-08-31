@@ -6,9 +6,9 @@ public class CreateTaskRequest {
     private String name;
     private String description;
     private String deadline;
-    private String priority;     // HIGH, MEDIUM, LOW
+    private String priority;     
     private Long projectId;
-    private Long assignedToId;   // nullable
+    private Long assignedToId;  
     private Long createdByUserId;
     private List<Long> assignedToIds;
     public List<Long> getAssignedToIds()         { return assignedToIds; }

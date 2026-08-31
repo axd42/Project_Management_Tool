@@ -18,7 +18,7 @@ public class ProjectMember {
     @JoinColumn(name = "user_id")
     private AppUser user;
 
-    // Rôle de l'utilisateur sur ce projet précis
+    // role de l'user
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private Role role;

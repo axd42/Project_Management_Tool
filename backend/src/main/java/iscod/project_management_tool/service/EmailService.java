@@ -23,7 +23,7 @@ public class EmailService {
             message.setText(
                 "Bonjour " + username + ",\n\n" +
                 "Vous avez ete invite a rejoindre le projet \"" + projectName + "\" en tant que " + role + ".\n\n" +
-                "Connectez-vous sur http://localhost:4200 pour acceder au projet.\n\n" +
+                "Connectez-vous sur ??url pour acceder au projet.\n\n" +
                 "L'equipe PMT"
             );
             mailSender.send(message);
@@ -44,7 +44,7 @@ public class EmailService {
                 "Bonjour " + username + ",\n\n" +
                 "Vous avez ete assigne a la tache \"" + taskName + "\" " +
                 "dans le projet \"" + projectName + "\".\n\n" +
-                "Connectez-vous sur http://localhost:4200 pour voir la tache.\n\n" +
+                "Connectez-vous sur ??url pour voir la tache.\n\n" +
                 "L'equipe PMT"
             );
             mailSender.send(message);

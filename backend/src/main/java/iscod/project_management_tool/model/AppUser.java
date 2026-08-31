@@ -17,9 +17,8 @@ public class AppUser {
     @Column(nullable = false, unique = true, length = 100)
     private String email;
 
-    // On stocke toujours un hash, jamais le mot de passe en clair
     @Column(name = "password_hash", nullable = false, length = 255)
-    private String passwordHash;
+    private String passwordHash; //ceci n'est pas le mdp
 
     @Column(name = "created_at")
     private LocalDateTime createdAt;

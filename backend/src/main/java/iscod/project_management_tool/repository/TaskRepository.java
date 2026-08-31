@@ -8,8 +8,7 @@ import java.util.List;
 
 @Repository
 public interface TaskRepository extends JpaRepository<Task, Long> {
-    // Toutes les tâches d'un projet
+    
     List<Task> findByProjectId(Long projectId);
-    // Tâches d'un projet filtrées par statut (pour le tableau de bord)
     List<Task> findByProjectIdAndStatus(Long projectId, TaskStatus status);
 }

@@ -1,5 +1,8 @@
+# Pipeline qui teste le backend et le frontend en parallele, puis construit et publie les images Docker sur Docker Hub
+
 on: [push, fork, pull_request]
 jobs:
+  # Compile et lance les tests Java (JUnit + Jacoco) avec Maven
   testbackend:
     runs-on: ubuntu-latest
     defaults:
@@ -17,6 +20,7 @@ jobs:
       - name: Run tests
         run: mvn verify
 
+  # Installe les dependances npm et lance les tests unitaires du front 
   testfrontend:
     runs-on: ubuntu-latest
     defaults:
@@ -30,6 +34,7 @@ jobs:
       - run: npm ci
       - run: npm test -- --watch=false --coverage
 
+  # construit les images Docker backend/frontend et les pousse sur Docker Hub
   docker:
     needs: [testbackend, testfrontend]
     runs-on: ubuntu-latest
@@ -46,9 +51,6 @@ jobs:
           context: ./backend
           push: true
           tags: ${{ secrets.DOCKERHUB_USERNAME }}/pmt-backend:latest
-          build-args: |
-            MAIL_USERNAME=${{ secrets.MAIL_USERNAME }}
-            MAIL_PASSWORD=${{ secrets.MAIL_PASSWORD }}
       - name: Build & push frontend
         uses: docker/build-push-action@v5
         with:

@@ -2,7 +2,7 @@ package iscod.project_management_tool.dto.request;
 
 public class InviteMemberRequest {
     private String email;      // email du membre a inviter
-    private String role;       // ADMIN, MEMBER ou OBSERVER
+    private String role;       // ADMIN, MEMBER/ OBSERVER
     private Long requestedByUserId; // id de l'admin qui invite
 
     public String getEmail()                    { return email; }

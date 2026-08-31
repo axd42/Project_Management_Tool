@@ -13,7 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/tasks")
-@CrossOrigin(origins = {"http://localhost:4200", "http://localhost"})
+@CrossOrigin(origins = {"http://localhost:4200", "http://localhost"}) //peut etre redondant avec webconfig
 public class TaskController {
 
     private final TaskService taskService;
@@ -22,32 +22,27 @@ public class TaskController {
         this.taskService = taskService;
     }
 
-    // POST /api/tasks -> creer une tache
     @PostMapping
     public ResponseEntity<TaskResponse> createTask(@RequestBody CreateTaskRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(taskService.createTask(request));
     }
 
-    // GET /api/tasks/project/{projectId} -> taches d'un projet
     @GetMapping("/project/{projectId}")
     public ResponseEntity<List<TaskResponse>> getTasksByProject(@PathVariable Long projectId) {
         return ResponseEntity.ok(taskService.getTasksByProject(projectId));
     }
 
-    // GET /api/tasks/{id} -> une tache par id
     @GetMapping("/{id}")
     public ResponseEntity<TaskResponse> getTaskById(@PathVariable Long id) {
         return ResponseEntity.ok(taskService.getTaskById(id));
     }
 
-    // PUT /api/tasks/{id} -> mettre a jour une tache
     @PutMapping("/{id}")
     public ResponseEntity<TaskResponse> updateTask(@PathVariable Long id,
                                                     @RequestBody UpdateTaskRequest request) {
         return ResponseEntity.ok(taskService.updateTask(id, request));
     }
 
-    // GET /api/tasks/{id}/history -> historique d'une tache
     @GetMapping("/{id}/history")
     public ResponseEntity<List<TaskHistoryResponse>> getTaskHistory(@PathVariable Long id) {
         return ResponseEntity.ok(taskService.getTaskHistory(id));

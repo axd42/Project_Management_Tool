@@ -25,11 +25,11 @@ public class Project {
     @Column(name = "created_at")
     private LocalDateTime createdAt;
 
-    // Un projet a plusieurs membres via la table pivot project_member
+    // un projet,plusieurs membres via la table de jointure
     @OneToMany(mappedBy = "project", cascade = CascadeType.ALL)
     private List<ProjectMember> members;
 
-    // Un projet a plusieurs tâches
+    //un projet a plusieurs tâches
     @OneToMany(mappedBy = "project", cascade = CascadeType.ALL)
     private List<Task> tasks;
 

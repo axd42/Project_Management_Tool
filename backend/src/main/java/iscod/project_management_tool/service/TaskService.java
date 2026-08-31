@@ -38,7 +38,7 @@ public class TaskService {
         this.emailService      = emailService;
     }
  
-    // Creer une tache (ADMIN ou MEMBER uniquement)
+    // creer une tache (ADMIN ou MEMBER uniquement)
     public TaskResponse createTask(CreateTaskRequest request) {
         checkAdminOrMember(request.getProjectId(), request.getCreatedByUserId());
  
@@ -60,13 +60,13 @@ public class TaskService {
         if (request.getAssignedToIds() != null && !request.getAssignedToIds().isEmpty()) {
             List<AppUser> users = request.getAssignedToIds().stream()
                 .map(id -> userRepository.findById(id)
-                    .orElseThrow(() -> new ResourceNotFoundException("Utilisateur non trouve")))
+                    .orElseThrow(() -> new ResourceNotFoundException("Utilisateur non trouvé")))
                 .collect(Collectors.toList());
             task.setAssignedUsers(users);
  
             Task saved = taskRepository.save(task);
  
-            // Notifie les assignes a la creation
+            //notifie les assignes a la creation
             users.forEach(u -> emailService.sendTaskAssignment(
                 u.getEmail(),
                 u.getUsername(),
@@ -79,7 +79,7 @@ public class TaskService {
         return toResponse(taskRepository.save(task));
     }
  
-    // Mettre a jour une tache + enregistrer l'historique (ADMIN ou MEMBER)
+    //mettre a jour une tache + enregistrer l'historique 
     public TaskResponse updateTask(Long taskId, UpdateTaskRequest request) {
         Task task = taskRepository.findById(taskId)
                 .orElseThrow(() -> new ResourceNotFoundException("Tache non trouvee"));
@@ -87,7 +87,7 @@ public class TaskService {
         checkAdminOrMember(task.getProject().getId(), request.getUpdatedByUserId());
  
         AppUser updatedBy = userRepository.findById(request.getUpdatedByUserId())
-                .orElseThrow(() -> new ResourceNotFoundException("Utilisateur non trouve"));
+                .orElseThrow(() -> new ResourceNotFoundException("Utilisateur non trouvé"));
  
         if (request.getName() != null && !request.getName().equals(task.getName())) {
             saveHistory(task, updatedBy, "name", task.getName(), request.getName());
@@ -124,7 +124,7 @@ public class TaskService {
         if (request.getAssignedToIds() != null) {
             List<AppUser> users = request.getAssignedToIds().stream()
                 .map(id -> userRepository.findById(id)
-                    .orElseThrow(() -> new ResourceNotFoundException("Utilisateur non trouve")))
+                    .orElseThrow(() -> new ResourceNotFoundException("Utilisateur non trouvé")))
                 .collect(Collectors.toList());
  
             // Notifie uniquement les nouveaux assignes
@@ -147,7 +147,7 @@ public class TaskService {
         return toResponse(taskRepository.save(task));
     }
  
-    // Recuperer toutes les taches d'un projet
+    // recuperer toutes les taches d'un projet
     public List<TaskResponse> getTasksByProject(Long projectId) {
         return taskRepository.findByProjectId(projectId)
                 .stream()
@@ -155,13 +155,12 @@ public class TaskService {
                 .collect(Collectors.toList());
     }
  
-    // Recuperer une tache par id
+    // recuperer une tache par id
     public TaskResponse getTaskById(Long taskId) {
         return toResponse(taskRepository.findById(taskId)
                 .orElseThrow(() -> new ResourceNotFoundException("Tache non trouvee")));
     }
  
-    // Historique d'une tache
     public List<TaskHistoryResponse> getTaskHistory(Long taskId) {
         return historyRepository.findByTaskIdOrderByChangedAtDesc(taskId)
                 .stream()
@@ -178,7 +177,7 @@ public class TaskService {
                 .collect(Collectors.toList());
     }
  
-    // Verifier que l'utilisateur est ADMIN ou MEMBER
+    // verifier que l'utilisateur est admin ou memeber
     private void checkAdminOrMember(Long projectId, Long userId) {
         ProjectMember member = memberRepository.findByProjectIdAndUserId(projectId, userId)
                 .orElseThrow(() -> new ForbiddenException("Vous n'etes pas membre de ce projet"));

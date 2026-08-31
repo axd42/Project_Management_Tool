@@ -17,7 +17,7 @@ public class UserResponse {
         this.createdAt = createdAt;
     }
 
-    // Pas de passwordHash ici — on n'expose jamais le mot de passe
+    // NO PASSWD
     public Long getId()                        { return id; }
     public void setId(Long id)                 { this.id = id; }
     public String getUsername()                { return username; }

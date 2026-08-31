@@ -45,7 +45,6 @@ public class ProjectService {
 
         Project saved = projectRepository.save(project);
 
-        // Le createur devient automatiquement ADMIN
         ProjectMember adminMember = new ProjectMember(saved, creator, Role.ADMIN);
         memberRepository.save(adminMember);
 
@@ -54,7 +53,7 @@ public class ProjectService {
 
     // Inviter un membre par email (ADMIN seulement)
     public MemberResponse inviteMember(Long projectId, InviteMemberRequest request) {
-        // Verifier que celui qui invite est bien ADMIN
+        // Verifier que celui qui invite est bien admin
         checkAdminRole(projectId, request.getRequestedByUserId());
 
         Project project = projectRepository.findById(projectId)
@@ -86,9 +85,7 @@ public class ProjectService {
         );
     }
 
-    // Changer le role d'un membre (ADMIN seulement)
     public MemberResponse updateMemberRole(Long projectId, Long userId, UpdateRoleRequest request) {
-        // Verifier que celui qui change est bien ADMIN
         checkAdminRole(projectId, request.getRequestedByUserId());
 
         ProjectMemberId memberId = new ProjectMemberId(projectId, userId);
@@ -107,7 +104,7 @@ public class ProjectService {
         );
     }
 
-    // Lister les membres d'un projet
+    // Lister les membres
     public List<MemberResponse> getMembers(Long projectId) {
         return memberRepository.findByProjectId(projectId)
                 .stream()
@@ -120,7 +117,6 @@ public class ProjectService {
                 .collect(Collectors.toList());
     }
 
-    // Recuperer tous les projets d'un user
     public List<ProjectResponse> getProjectsByUser(Long userId) {
         return memberRepository.findByUserId(userId)
                 .stream()
@@ -128,7 +124,6 @@ public class ProjectService {
                 .collect(Collectors.toList());
     }
 
-    // Recuperer tous les projets
     public List<ProjectResponse> getAllProjects() {
         return projectRepository.findAll()
                 .stream()
@@ -136,7 +131,6 @@ public class ProjectService {
                 .collect(Collectors.toList());
     }
 
-    // Recuperer un projet par id
     public ProjectResponse getProjectById(Long id) {
         Project project = projectRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Projet non trouve : " + id));
