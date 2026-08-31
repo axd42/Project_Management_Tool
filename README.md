@@ -4,6 +4,13 @@ PMT est une plateforme de gestion de projet collaboratif destinée aux équipes 
 
 ## Installation et démarrage rapide
 
+## Prérequis
+
+- [Docker](https://www.docker.com/get-started) installé et démarré
+- [Git](https://git-scm.com/)
+- **Java 25** — [Télécharger Liberica JDK 25](https://bell-sw.com/pages/downloads/#jdk-25)
+- **Node 20+**
+
 ### 1. Cloner le projet
 
 ```bash
@@ -47,7 +54,7 @@ L'application est accessible sur :
 ```bash
 cd backend
 docker compose up -d db
-./mvnw verify
+mvn verify
 
 ```
 
