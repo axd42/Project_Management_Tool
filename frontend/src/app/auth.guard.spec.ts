@@ -17,7 +17,7 @@ class Login {}
 describe('authGuard', () => {
   let userService: Mocked<UserService>;
   let harness: RouterTestingHarness;
-
+  // mock UserService (is loggedin uniqmt)
   async function setup(isLoggedIn: boolean) {
     userService = {
       isLoggedIn: vi.fn().mockReturnValue(isLoggedIn)
@@ -35,7 +35,7 @@ describe('authGuard', () => {
       ]
     });
 
-    harness = await RouterTestingHarness.create();
+    harness = await RouterTestingHarness.create(); // instance routeur angular
   }
 
   it('should allow navigation when user is logged in', async () => {

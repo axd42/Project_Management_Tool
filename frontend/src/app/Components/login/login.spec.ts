@@ -11,7 +11,7 @@ describe('Login', () => {
     await TestBed.configureTestingModule({
       imports: [Login],
       providers: [
-        provideHttpClient(),
+        provideHttpClient(), //client HTTP factice
         provideHttpClientTesting(),
         provideRouter([
           { path: 'projects', component: Login },
@@ -22,7 +22,7 @@ describe('Login', () => {
     httpMock = TestBed.inject(HttpTestingController);
   });
 
-  afterEach(() => httpMock.verify());
+  afterEach(() => httpMock.verify()); //vérifier que tout est testé
 
   it('should create', () => {
     const fixture = TestBed.createComponent(Login);

@@ -27,7 +27,7 @@ export class Dashboard implements OnInit {
   ];
 
   ngOnInit(): void {
-    // Récupère les projets de l'user puis toutes leurs tâches
+    // récupère les projets de l'user puis toutes leurs tâches
     this.projectService.getProjectsByUser(this.currentUser.id).subscribe({
       next: (projects) => {
         if (projects.length === 0) return;
@@ -36,7 +36,7 @@ export class Dashboard implements OnInit {
           projects.map(p => this.taskService.getTasksByProject(p.id!))
         ).subscribe({
           next: (taskArrays) => {
-            // Aplatit le tableau de tableaux en un seul tableau
+            // tableau de tableaux --> un seul tableau
             this.allTasks.set(taskArrays.flat());
           },
           error: (err) => console.error('Erreur chargement taches:', err)
@@ -45,7 +45,7 @@ export class Dashboard implements OnInit {
       error: (err) => console.error('Erreur chargement projets:', err)
     });
   }
-
+  // filtre des taches de l'usr
   get displayedTasks(): Task[] {
     if (!this.showMyOnly()) return this.allTasks();
     return this.allTasks().filter(t =>

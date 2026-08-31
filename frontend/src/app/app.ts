@@ -26,7 +26,7 @@ export class App {
     ).subscribe((event: NavigationEnd) => {
       // Affiche le bouton seulement si on n'est pas sur login ou register
       this.showLogout = !['/login', '/register'].includes(event.urlAfterRedirects);
-      this.isLoginPage = !['/login', '/register'].includes(event.urlAfterRedirects);
+      this.isLoginPage = !['/login', '/register'].includes(event.urlAfterRedirects);//redondant?
 
       const user = this.userService.getCurrentUser();
       this.currentUsername.set(user?.username ?? null);

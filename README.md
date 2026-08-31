@@ -7,7 +7,7 @@ PMT est une plateforme de gestion de projet collaboratif destinée aux équipes 
 ### 1. Cloner le projet
 
 ```bash
-git clone [https://github.com/axd42/Project_Management_Tool.git](https://github.com/axd42/Project_Management_Tool.git)
+git clone https://github.com/axd42/Project_Management_Tool.git
 cd Project_Management_Tool
 
 ```
@@ -62,7 +62,3 @@ npm test -- --watch=false --coverage
 ```
 
 Le rapport de couverture est généré dans `frontend/coverage/`
-
-```
-
-```

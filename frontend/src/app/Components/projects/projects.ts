@@ -20,14 +20,14 @@ export class Projects {
     name: '',
     description: '',
     startingDate: this.getTodayDate()
-  };
+  }; //form
 
-  private reload$ = new Subject<void>();
-
+  private reload$ = new Subject<void>(); //rxjs
+//observable pour le rechargement réactif
   projects$ = this.reload$.pipe(
     startWith(undefined),
     switchMap(() => this.projectService.getProjects())
-  );
+  ); 
 
   onSubmit(): void {
     if (!this.newProject.name || !this.newProject.startingDate) return;
@@ -39,8 +39,8 @@ export class Projects {
       createdByUserId: currentUser.id
     }).subscribe({
       next: () => {
-        this.resetForm();
-        this.reload$.next();
+        this.resetForm(); //recharge le form
+        this.reload$.next();//recharge les projets
       },
       error: (err) => console.error('Erreur creation projet:', err)
     });

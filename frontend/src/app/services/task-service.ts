@@ -34,6 +34,7 @@ export interface TaskHistory {
   changedAt: string;
 }
 
+// tous les appel shttp typés
 @Injectable({ providedIn: 'root' })
 export class TaskService {
   private http = inject(HttpClient);

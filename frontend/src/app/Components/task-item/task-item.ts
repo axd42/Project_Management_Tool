@@ -40,7 +40,7 @@ export class TaskItem {
     const taskId = Number(this.route.snapshot.paramMap.get('taskId'));
     const projectId = Number(this.route.snapshot.paramMap.get('projectId'));
 
-    // Si on arrive via l'URL (page solo), on charge les données
+    // Si on arrive via l'URL (page solo), on charge les données historiques
     if (taskId) {
       const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
       this.isDetailPage.set(true);
@@ -51,7 +51,6 @@ export class TaskItem {
       }).subscribe({
         next: ({ task, history, members }) => {
           this.taskSignal.set(task);
-          this.taskHistory.set(history);
           this.members = members;
           const member = members.find(m => m.userId === currentUser.id);
           this.userRole = member?.role ?? null;

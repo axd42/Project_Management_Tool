@@ -24,12 +24,12 @@ export class Login {
     email:    ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required, Validators.minLength(6)]]
   });
-
+  //warning validates
   isInvalid(field: string): boolean {
     const control = this.form.get(field);
     return !!(control?.invalid && control.touched);
   }
-
+  //soumission formulaire
   onSubmit(): void {
     if (this.form.invalid) {
       this.form.markAllAsTouched();

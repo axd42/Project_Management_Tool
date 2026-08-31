@@ -39,7 +39,7 @@ describe('ProjectItem', () => {
     const fixture = TestBed.createComponent(ProjectItem);
     fixture.detectChanges(); // déclenche ngOnInit
     flush();                 // répond aux appels HTTP
-    fixture.detectChanges(); // ← re-render avec les données
+    fixture.detectChanges(); // re-render avec les données
     expect(fixture.componentInstance).toBeTruthy();
   });
 
